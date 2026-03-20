@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 Video & Canvas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 { color: #333; }
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 20px; /* Khoảng cách giữa video và canvas */
+            margin-top: 20px;
+        }
+        video, canvas {
+            border: 4px solid #333;
+            border-radius: 8px;
+            background-color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Bài tập: Copy Video Frame sang Canvas</h1>
+    
+    <div class="container">
+        <!-- Thẻ Video -->
+        <!-- Lưu ý: Thay 'sample.mp4' bằng tên file video bạn có trong thư mục -->
+        <video id="myVideo" width="480" height="270" controls muted>
+            <source src="sample.mp4" type="video/mp4">
+            Trình duyệt của bạn không hỗ trợ thẻ video.
+        </video>
+
+        <!-- Thẻ Canvas (cùng kích thước với video) -->
+        <canvas id="myCanvas" width="480" height="270"></canvas>
+    </div>
+
+    <script>
+        // Lấy các elements từ DOM
+        const video = document.getElementById('myVideo');
+        const canvas = document.getElementById('myCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Hàm này sẽ liên tục copy frame từ video sang canvas
+        function drawFrameToCanvas() {
+            // Nếu video đang pause hoặc đã kết thúc thì dừng hàm vẽ
+            if (video.paused || video.ended) {
+                return;
+            }
+
+            // Vẽ frame hiện tại của video lên canvas (x=0, y=0, width, height)
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            // Sử dụng requestAnimationFrame để gọi lại hàm này ở frame tiếp theo (tạo hiệu ứng chuyển động mượt)
+            requestAnimationFrame(drawFrameToCanvas);
+        }
+
+        // Bắt sự kiện khi video bắt đầu Play (trình chiếu)
+        video.addEventListener('play', () => {
+            drawFrameToCanvas();
+        });
+    </script>
+
+</body>
+</html>
